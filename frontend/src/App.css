@@ -318,6 +318,24 @@ input {
   color: var(--color-ink);
 }
 
+.sync-result {
+  padding: 12px 14px;
+  margin: 14px 0 0;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.sync-result--success {
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.sync-result--partial,
+.sync-result--error {
+  color: var(--color-warning);
+  background: var(--color-warning-soft);
+}
+
 .health-row {
   gap: 12px;
   padding: 14px 0;

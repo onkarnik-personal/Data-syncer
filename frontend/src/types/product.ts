@@ -13,3 +13,11 @@ export type ProductResponse = {
   skip: number
   limit: number
 }
+
+export type SyncResponse = {
+  requested_count: number
+  synced_count: number
+  successful_batches: number
+  failed_batches: number
+  errors: string[]
+}
