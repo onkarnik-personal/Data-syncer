@@ -1,0 +1,26 @@
+[project]
+name = "new-pg"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Onkar nikam", email = "onkarnik@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi[standard]>=0.168.4",
+    "httpx>=0.29.0",
+    "psycopg[binary]>=3.3.11",
+    "python-dotenv>=1.2.4",
+    "sqlalchemy[asyncio]>=2.1.10",
+]
+
+[project.scripts]
+new-pg = "new_pg:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[tool.fastapi]
+entrypoint = "new_pg.main:app"
