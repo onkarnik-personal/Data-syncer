@@ -1,6 +1,6 @@
 import httpx
 from sqlalchemy import select, delete
-from ..schemas.schemas import ProductResponse, BatchMetadaSchema
+from ..schemas.schemas import ProductResponse, BatchMetadaSchema, SyncResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 from ..models.models import Products,ProductTags,Images, Reviews, MetaData, BatchMetadata
 from sqlalchemy.dialects.postgresql import insert
@@ -18,6 +18,19 @@ async def fetch_data(skip: int  = 0,  limit: int = 10):
 async def post_data(session: AsyncSession, count: int):
     start = 0
     size = 20
+    synced_count = 0
+    successful_batches = 0
+    failed_batches = 0
+    errors = []
+
+    if count == 0:
+        return SyncResponse(
+            requested_count=0,
+            synced_count=0,
+            successful_batches=0,
+            failed_batches=0,
+            errors=[],
+        )
 
     while True:
         if count - start < size:
@@ -37,9 +50,13 @@ async def post_data(session: AsyncSession, count: int):
         try:
             async with session.begin():
                 await sync_products_db(session, response)
+            synced_count += len(response.products)
+            successful_batches += 1
         except Exception as exc:
             batch_metadata.success = False
             batch_metadata.error = str(exc)
+            failed_batches += 1
+            errors.append(f"Batch starting at {start} failed: {exc}")
         finally:
             async with session.begin():
                 log_res = await log_batch_resuslts(session, batch_metadata=batch_metadata)
@@ -50,6 +67,14 @@ async def post_data(session: AsyncSession, count: int):
         start += size
         if start >= count:
             break
+
+    return SyncResponse(
+        requested_count=count,
+        synced_count=synced_count,
+        successful_batches=successful_batches,
+        failed_batches=failed_batches,
+        errors=errors,
+    )
 
 
 async def log_batch_resuslts(session: AsyncSession , batch_metadata: BatchMetadaSchema):

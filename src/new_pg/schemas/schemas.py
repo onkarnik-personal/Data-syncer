@@ -57,3 +57,10 @@ class BatchMetadaSchema(BaseModel):
     start: int = Field(ge=0)
     count: int = Field(ge=0)
     error: str | None = None
+
+class SyncResponse(BaseModel):
+    requested_count: int
+    synced_count: int
+    successful_batches: int
+    failed_batches: int
+    errors: list[str]
