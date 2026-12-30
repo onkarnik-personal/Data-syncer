@@ -2,7 +2,7 @@ from fastapi import APIRouter, Query, Depends
 from typing import Annotated
 
 from sqlalchemy import text
-from ..schemas.schemas import ProductResponse
+from ..schemas.schemas import ProductResponse, SyncResponse
 from ..database.database import DbConnection
 from ..database.session import DbSession
 from ..services import product_service
@@ -19,10 +19,10 @@ async def get_data(
 ):
     return await product_service.fetch_data(skip=skip, limit=limit)
 
-@router.post("/sync")
+@router.post("/sync", response_model=SyncResponse)
 async def create_data(
+    count: Annotated[int, Query(ge=0)],
     session: DbSession,
-    count: Annotated[int, Query(ge=0)]
 ):
     response = await product_service.post_data(session=session, count=count)
     return response
