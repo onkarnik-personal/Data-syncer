@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { DatabaseStatus } from '../types/database'
 
-const API_URL = import.meta.env.VITE_DEV_API_URL
+const API_URL = import.meta.env.VITE_API_URL
 
 type HealthResponse = {
   database?: string

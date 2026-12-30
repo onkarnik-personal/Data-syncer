@@ -1,14 +1,14 @@
-type NumberFieldProps = {
+import type { ComponentPropsWithoutRef } from 'react'
+
+type NumberFieldProps = Omit<ComponentPropsWithoutRef<'input'>, 'type'> & {
   label: string
-  defaultValue: number
-  min?: number
 }
 
-export function NumberField({ label, defaultValue, min = 0 }: NumberFieldProps) {
+export function NumberField({ label, min = 0, ...inputProps }: NumberFieldProps) {
   return (
     <label className="number-field">
       <span>{label}</span>
-      <input type="number" min={min} defaultValue={defaultValue} />
+      <input {...inputProps} type="number" min={min} />
     </label>
   )
 }
