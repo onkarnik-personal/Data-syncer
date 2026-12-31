@@ -93,8 +93,8 @@ async def sync_products_db(session: AsyncSession, data: ProductResponse):
             "metadat": []
         }
 
-    if random.random() < 0.3:
-        raise RuntimeError("simulated batch failure")
+    # if random.random() < 0.3:
+    #     raise RuntimeError("simulated batch failure")
 
     products = data.products
     product_rows = []

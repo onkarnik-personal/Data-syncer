@@ -12,7 +12,8 @@ DATABASE_URL = os.getenv("DATABASE_URL")
 if not DATABASE_URL:
     raise ValueError("DATABASE_URL is not defined")
 
-engine = create_async_engine(DATABASE_URL, echo=True)
+# echo=True for query logging.
+engine = create_async_engine(DATABASE_URL)
 
 async def get_db_connection():
     async with engine.connect() as connection:
