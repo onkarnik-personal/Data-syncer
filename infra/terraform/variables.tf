@@ -21,3 +21,13 @@ variable "my_ip" {
   description = "Ip of my home PC with /32"
   type        = string
 }
+
+variable "my_ip_ipv6" {
+  description = "Ip of my home PC with /128"
+  type        = string
+}
+
+variable "ssh_file_path" {
+  description = "file path to generated ssh key-pair file"
+  type        = string
+}
