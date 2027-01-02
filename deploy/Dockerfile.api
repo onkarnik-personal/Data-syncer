@@ -1,0 +1,28 @@
+FROM python:3.14-slim
+
+WORKDIR /app
+
+# get uv working
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /bin/
+
+ENV UV_NO_DEV=1
+
+# copy uv.lock and pyproject.toml
+COPY ./uv.lock /app/
+COPY ./pyproject.toml /app/
+
+# layered installation of dependancies, without application package
+RUN uv sync --locked --no-install-project
+
+
+# copy source code and README.md (pyproject.toml metions it)
+COPY ./README.md /app/
+COPY ./src/ /app/src/
+# app level deps resolution. first sync will not be re-run
+RUN uv sync --locked
+
+ENV PATH="/app/.venv/bin:$PATH"
+
+CMD ["uv","run","fastapi", "run", "--host", "0.0.0.0", "--port", "8000"]
+
+EXPOSE 8000
